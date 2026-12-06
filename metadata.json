@@ -1,0 +1,6 @@
+{
+  "name": "STRANGE BOND",
+  "description": "A mysterious, secure, end-to-end encrypted messaging companion application featuring high contrast red neon design and deep cryptographic locks, developed by Deepak Patil.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

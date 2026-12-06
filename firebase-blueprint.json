@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Public profile and encryption keys of a registered user",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The Firebase Authentication UID"
+        },
+        "email": {
+          "type": "string",
+          "description": "User's verified email address"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display name"
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "User's avatar image URL"
+        },
+        "publicKey": {
+          "type": "string",
+          "description": "Exported RSA public key in JWK format"
+        },
+        "encryptedPrivateKey": {
+          "type": "string",
+          "description": "Symmetrically encrypted RSA private key in JWK format, encrypted with passphrase-derived key"
+        },
+        "privateKeySalt": {
+          "type": "string",
+          "description": "Salt used in the PBKDF2 key derivation for private key encryption"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "publicKey", "encryptedPrivateKey", "privateKeySalt"]
+    },
+    "Chat": {
+      "title": "Chat Room",
+      "description": "Metadata for active direct chat between two users",
+      "type": "object",
+      "properties": {
+        "chatId": {
+          "type": "string",
+          "description": "Unique identifier of the chat"
+        },
+        "participants": {
+          "type": "array",
+          "description": "The list of participant UIDs in this chat"
+        },
+        "lastMessageTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["chatId", "participants"]
+    },
+    "Message": {
+      "title": "E2EE Message",
+      "description": "An end-to-end encrypted message sent within a chat room",
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string"
+        },
+        "senderId": {
+          "type": "string"
+        },
+        "encryptedContent": {
+          "type": "string",
+          "description": "The base64 encoded payload encrypted with AES-GCM"
+        },
+        "iv": {
+          "type": "string",
+          "description": "Initialization vector used for symmetric AES-GCM encryption (base64)"
+        },
+        "recipientKeys": {
+          "type": "object",
+          "description": "A map of participant UID to their copy of the AES session key, encrypted with their RSA-OAEP public key"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["text", "image", "gif", "voice"]
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["messageId", "senderId", "encryptedContent", "iv", "recipientKeys", "type", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Registered chat users"
+    },
+    "/chats/{chatId}": {
+      "schema": "Chat",
+      "description": "Chat conversations"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages sent in conversations"
+    }
+  }
+}
